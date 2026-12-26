@@ -1,24 +1,22 @@
 import os
 
-TEXT = """Black coffee, held bitter
-Maya kept my first jar, labelled SWEET LATTE in her hand. I had poured vanilla in first. Now coffee leads, vanilla goes in in halves, and it stays dark.
+ENTRY = """Black coffee first, vanilla second. Maya labelled my first jar SWEET LATTE, and she was right.
+30g batch: perfumer's alcohol 24.0g, coffee absolute 1.8g, vanilla absolute 1.5g, jasmine absolute 0.7g, orange blossom absolute 0.5g, pear accord 0.4g, pink pepper oil 0.2g, patchouli oil 0.5g, cedarwood oil 0.4g.
+Stir coffee, vanilla, patchouli and cedar into half the alcohol. Rest 10 minutes. Add jasmine, orange blossom, pear and pink pepper, then the rest of the alcohol. Shake gently.
+Seal in dark glass. Macerate 14 days, shaking once a day, then rest 3 days before first spray. If it smells like dessert, add 0.2g coffee and wait 2 more days. Change nothing else.
+Patch test on the inner elbow. Wait 24 hours. Stop if it itches or burns. Keep off broken skin, away from eyes, and away from flame.
+Wear check at two hours: coffee should still bite under the vanilla. Maya crossed out LATTE and wrote NO REFILLS."""
 
-For 30g: coffee absolute 1.8g, vanilla oleoresin 1.5g, jasmine absolute 0.6g, orange blossom absolute 0.5g, pear accord oil 0.4g, pink pepper oil 0.2g, patchouli oil 0.5g, cedarwood oil 0.5g, perfumer's alcohol 24g.
+def main():
+    for folder in (os.environ.get("MAKEFUN_OUTPUT_DIR"), "/output", "output"):
+        if not folder:
+            continue
+        try:
+            os.makedirs(folder, exist_ok=True)
+            with open(os.path.join(folder, "entry.txt"), "w", encoding="utf-8") as f:
+                f.write(ENTRY + "\n")
+        except OSError:
+            pass
 
-1. Stir patchouli, cedar, coffee and half the vanilla into alcohol in a clean glass bottle, no streaks left.
-2. Add jasmine, orange blossom, pear, pink pepper, rest of vanilla. Cap, shake 20 seconds.
-3. Label date. Macerate dark and cool 14 days, shake daily week one, then cure 3 days.
-4. Sniff a strip. If it reads dessert, stir in 0.2g coffee, rest 2 days. Patch test inside elbow 24 hours; skip if it itches or reddens. Keep from flame.
-
-Maya sniffed the strip and crossed out LATTE. Under it she wrote: coffee, still bitter.
-"""
-
-for folder in (os.environ.get("MAKEFUN_OUTPUT_DIR"), "/output", "output"):
-    if not folder:
-        continue
-    try:
-        os.makedirs(folder, exist_ok=True)
-        with open(os.path.join(folder, "entry.txt"), "w", encoding="utf-8") as fh:
-            fh.write(TEXT)
-    except OSError:
-        pass
+if __name__ == "__main__":
+    main()
