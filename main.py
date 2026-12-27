@@ -1,22 +1,36 @@
 import os
 
-ENTRY = """Black coffee first, vanilla second. Maya labelled my first jar SWEET LATTE, and she was right.
-30g batch: perfumer's alcohol 24.0g, coffee absolute 1.8g, vanilla absolute 1.5g, jasmine absolute 0.7g, orange blossom absolute 0.5g, pear accord 0.4g, pink pepper oil 0.2g, patchouli oil 0.5g, cedarwood oil 0.4g.
-Stir coffee, vanilla, patchouli and cedar into half the alcohol. Rest 10 minutes. Add jasmine, orange blossom, pear and pink pepper, then the rest of the alcohol. Shake gently.
-Seal in dark glass. Macerate 14 days, shaking once a day, then rest 3 days before first spray. If it smells like dessert, add 0.2g coffee and wait 2 more days. Change nothing else.
-Patch test on the inner elbow. Wait 24 hours. Stop if it itches or burns. Keep off broken skin, away from eyes, and away from flame.
-Wear check at two hours: coffee should still bite under the vanilla. Maya crossed out LATTE and wrote NO REFILLS."""
+ENTRY = (
+    "Maya labelled her first jar SWEET LATTE, then smelled why that was wrong: "
+    "vanilla first, coffee apologising behind it. This batch flips it. "
+    "For 30g, weigh coffee absolute 1.8g, vanilla absolute 1.5g, jasmine 0.6g, "
+    "orange blossom 0.5g, pear 0.4g, pink pepper 0.2g, patchouli 0.5g, "
+    "cedarwood 0.5g. Stir into half of 24g perfumer's alcohol, rest 10 minutes, "
+    "add the rest, shake once. Macerate dark 14 days, shaking every other day, "
+    "then chill overnight and filter. Patch-test inside the elbow, wait 24 hours, "
+    "keep off broken skin and away from flame. Wear check at two hours: bitter coffee should land "
+    "first, vanilla second, florals just lifting the edge. If vanilla still leads, "
+    "add 0.2g coffee next batch and change nothing else. "
+    "Maya crossed out LATTE and wrote NO REFILLS."
+)
+
 
 def main():
-    for folder in (os.environ.get("MAKEFUN_OUTPUT_DIR"), "/output", "output"):
-        if not folder:
-            continue
+    targets = []
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if out_dir:
+        targets.append(os.path.join(out_dir, "entry.txt"))
+    targets.append("/output/entry.txt")
+    targets.append(os.path.join("output", "entry.txt"))
+    for path in targets:
         try:
-            os.makedirs(folder, exist_ok=True)
-            with open(os.path.join(folder, "entry.txt"), "w", encoding="utf-8") as f:
-                f.write(ENTRY + "\n")
+            os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(ENTRY + "\n")
         except OSError:
             pass
+    print(ENTRY)
+
 
 if __name__ == "__main__":
     main()
